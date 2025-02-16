@@ -1,12 +1,12 @@
-The iCalWeb plugin was created to display the schedule of a room from an iCal file.  This plugin was created initially to enable web-published Exchange / Outlook calendars to be displayed on a wall-ink device, but will work with any ical file that the [icalparser](https://github.com/caedm/icalparser) library can interpret.  Thanks to [Roman Ožana](https://github.com/OzzyCzech) for the icalparser!  This parser has been tested successfully with the wall-ink-server project on a variety of ical files including Exchange / Outlook, web-published Google Calendars, and other random ical calendars from public sources.  Several functioning example calendars are included with the plugin.
+The iCalWeb plugin was created to display the schedule of a room from an iCal file.  This plugin was created initially to enable web-published Exchange / Outlook calendars to be displayed on a wall-ink device, but will work with any ical file that the [icalparser](https://github.com/roseundy/icalparser) library can interpret.  Thanks to [Roman Ožana](https://github.com/OzzyCzech) for the icalparser!  This parser has been tested successfully with the wall-ink-server project on a variety of ical files including Exchange / Outlook, web-published Google Calendars, and other random ical calendars from public sources.  Several functioning example calendars are included with the plugin.
 
 ## Installation
-1. Activate the iCalWeb plugin by setting ```icalWebPluginActive="true"``` in the [settings.cfg](https://github.com/caedm/wall-ink-server/wiki/Settings.cfg) file.  Set the other settings for the plugin as appropriate for your situation.
+1. Activate the iCalWeb plugin by setting ```icalWebPluginActive="true"``` in the [settings.cfg](https://github.com/roseundy/wall-ink-server/wiki/Settings.cfg) file.  Set the other settings for the plugin as appropriate for your situation.
 
 1. Edit the information in ```wall-ink-server/web/config/icalweb_calendars.php.example``` and save the file as ```wall-ink-server/web/config/icalweb_calendars.php```.  See notes below on how to use the icalweb_calendars.php file.
 
 ## What kind of calendars will work?
-In short, the iCalWeb plugin can display any iCal file that the [icalparser](https://github.com/caedm/icalparser) library can read.  It has been tested on web published Exchange / Outlook calendars, web published Google Calendars, and other random iCal files from the web.  Note, that there is a [Google Calendar plugin](https://github.com/caedm/wall-ink-server/wiki/Plugin-architecture#google-calendar-plugin) that uses the Google Calendar API.  Although most any iCal file can be read, it may not make sense to be used as a [scheduler plugin](https://github.com/caedm/wall-ink-server/wiki/Plugin-architecture#what-is-a-scheduler-plugin).  The scheduler plugin system was designed to display what was going on in a particular room, not display a complex schedule including overlapping events, or events occurring in multiple locations.  The scheduler display code should not crash if a complex schedules are displayed, but it may not be able to clearly display all of the simultaneous events clearly. 
+In short, the iCalWeb plugin can display any iCal file that the [icalparser](https://github.com/roseundy/icalparser) library can read.  It has been tested on web published Exchange / Outlook calendars, web published Google Calendars, and other random iCal files from the web.  Note, that there is a [Google Calendar plugin](https://github.com/roseundy/wall-ink-server/wiki/Plugin-architecture#google-calendar-plugin) that uses the Google Calendar API.  Although most any iCal file can be read, it may not make sense to be used as a [scheduler plugin](https://github.com/roseundy/wall-ink-server/wiki/Plugin-architecture#what-is-a-scheduler-plugin).  The scheduler plugin system was designed to display what was going on in a particular room, not display a complex schedule including overlapping events, or events occurring in multiple locations.  The scheduler display code should not crash if a complex schedules are displayed, but it may not be able to clearly display all of the simultaneous events clearly. 
 
 ## Does it support Exchange / Outlook?
 The short answer is **yes!**  The iCalWeb plugin can display any iCal file that the icalparser can parse, including web-published Outlook calendars.  The iCalWeb plugin does not use the EWS API to talk to an Exchange server.  It simply reads and processes ics files from a URL.  This means it can do Outlook, and a whole lot more.
@@ -23,13 +23,13 @@ $icalweb_calendars = array();
 $icalweb_calendars[0] = array();
 $icalweb_calendars[0]['id'] = 0;
 $icalweb_calendars[0]['resource'] = 'Outlook Test Calendar';
-$icalweb_calendars[0]['URL'] = 'https://raw.githubusercontent.com/caedm/wall-ink-server/master/web/plugin_dependencies/icalweb/outlook_test_calendar.ics';
+$icalweb_calendars[0]['URL'] = 'https://raw.githubusercontent.com/roseundy/wall-ink-server/master/web/plugin_dependencies/icalweb/outlook_test_calendar.ics';
 $icalweb_calendars[0]['DisplayURL'] = 'Call 555-1234 for reservations';
 
 $icalweb_calendars[1] = array();
 $icalweb_calendars[1]['id'] = 1;
 $icalweb_calendars[1]['resource'] = 'Google Test Calendar';
-$icalweb_calendars[1]['URL'] = 'https://raw.githubusercontent.com/caedm/wall-ink-server/master/web/plugin_dependencies/icalweb/google_test_calendar.ics';
+$icalweb_calendars[1]['URL'] = 'https://raw.githubusercontent.com/roseundy/wall-ink-server/master/web/plugin_dependencies/icalweb/google_test_calendar.ics';
 $icalweb_calendars[1]['DisplayURL'] = 'www.example.com';
 
 $icalweb_calendars[2] = array();

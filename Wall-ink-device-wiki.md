@@ -1,1 +1,1 @@
-[Wall-ink device wiki](https://github.com/caedm/wall-ink/wiki) for the companion project.
+[Wall-ink device wiki](https://github.com/roseundy/wall-ink/wiki) for the companion project.

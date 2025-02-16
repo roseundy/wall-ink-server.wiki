@@ -6,9 +6,9 @@ The absolute file path of the web root, as seen by the web server at execution t
 #### rrdDirectory
 Directory for rrdtool files for monitoring battery voltage.
 #### debugModeActive
-Set to ```"true"``` for php errors to be displayed in a web browser for [troubleshooting purposes](https://github.com/caedm/wall-ink-server/wiki/Troubleshooting#wall-ink-server-debug-mode). Set to ```"false"``` for normal operation for errors to not be displayed.  
+Set to ```"true"``` for php errors to be displayed in a web browser for [troubleshooting purposes](https://github.com/roseundy/wall-ink-server/wiki/Troubleshooting#wall-ink-server-debug-mode). Set to ```"false"``` for normal operation for errors to not be displayed.  
 #### imageKey
-This is the key used to [generate the Message Authentication Code for the images](https://github.com/caedm/wall-ink-server/wiki/Wall-ink-image-formats-and-image-handling#wink-file-header). Max length is 19 characters.
+This is the key used to [generate the Message Authentication Code for the images](https://github.com/roseundy/wall-ink-server/wiki/Wall-ink-image-formats-and-image-handling#wink-file-header). Max length is 19 characters.
 #### timeZone
 This will be a number corresponding with the UTC offset of your timezone. For example, if you're using Mountain Standard Time this value will be set to ```"-7"```.
 #### autoRegister

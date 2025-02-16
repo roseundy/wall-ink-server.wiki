@@ -38,7 +38,7 @@ The Google Calendar plugin allows a google calendar to schedule a resource and h
 ### iCalWeb plugin
 <img src= "https://i.imgur.com/hGvl49P.png"  width="283">
 
-The [iCalWeb plugin](https://github.com/caedm/wall-ink-server/wiki/iCalWeb---Outlook---Exchange-plugin) was created initially to interface with outlook, but it can be used with any other calendaring system that publishes a compatible iCal calendar to the web.  It has been tested with Outlook / Exchange, Google Calendar, and various other public iCal formatted calendars.  [Installation](https://github.com/caedm/wall-ink-server/wiki/iCalWeb---Outlook---Exchange-plugin#installation), [configuration](https://github.com/caedm/wall-ink-server/wiki/iCalWeb---Outlook---Exchange-plugin#icalweb_calendarsphp-config-file), and other details are in a [separate wiki article](https://github.com/caedm/wall-ink-server/wiki/iCalWeb---Outlook---Exchange-plugin).
+The [iCalWeb plugin](https://github.com/roseundy/wall-ink-server/wiki/iCalWeb---Outlook---Exchange-plugin) was created initially to interface with outlook, but it can be used with any other calendaring system that publishes a compatible iCal calendar to the web.  It has been tested with Outlook / Exchange, Google Calendar, and various other public iCal formatted calendars.  [Installation](https://github.com/roseundy/wall-ink-server/wiki/iCalWeb---Outlook---Exchange-plugin#installation), [configuration](https://github.com/roseundy/wall-ink-server/wiki/iCalWeb---Outlook---Exchange-plugin#icalweb_calendarsphp-config-file), and other details are in a [separate wiki article](https://github.com/roseundy/wall-ink-server/wiki/iCalWeb---Outlook---Exchange-plugin).
 
 ### Static Images plugin
 
@@ -73,10 +73,10 @@ The font will need to be a font that is available on your web server.  Also note
 
 The only drawback of this "simple text" plugin, is that it really is limited to simple text.  All text on the screen is limited to being the same font size and font.  It would not be that hard to also create an ImageMagick "Pango" plugin if varying text sizes was important to your project.
 ### xkcd plugin
-An example [xkcd plugin](https://github.com/caedm/wall-ink-server/wiki/xkcd-plugin-case-study) was created to show how to create a new plugin.  It is not part of the GitHub repository, but is included here in the documentation as an example. 
+An example [xkcd plugin](https://github.com/roseundy/wall-ink-server/wiki/xkcd-plugin-case-study) was created to show how to create a new plugin.  It is not part of the GitHub repository, but is included here in the documentation as an example. 
 
 ## What is a scheduler plugin?
-The first plugins created for the wall-ink server were specifically designed for scheduling rooms.  Code was written to take a day's a schedule, in a simple text format, and create an up-to-date listing of what was happening in that room.  Additional "scheduler" [plugins can be created fairly easily](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin) by leveraging the existing code that takes text input for the day's schedule and creates a new image for the wall-ink devices on the fly.
+The first plugins created for the wall-ink server were specifically designed for scheduling rooms.  Code was written to take a day's a schedule, in a simple text format, and create an up-to-date listing of what was happening in that room.  Additional "scheduler" [plugins can be created fairly easily](https://github.com/roseundy/wall-ink-server/wiki/Coding-a-new-plugin) by leveraging the existing code that takes text input for the day's schedule and creates a new image for the wall-ink devices on the fly.
 
 The most difficult part of creating a scheduler plugin is writing a function that produces a daily schedule in text like this:
 
@@ -110,11 +110,11 @@ etc...
 Some layouts in the scheduler plugins have code to generate QR codes.  This allows a wall-ink device to forward a phone browser directly to the URL to schedule the particular room of the device they are at.  Scheduler plugins also allow for the name of a website to be displayed on the screen.
 
 ## What is required to create a plugin?
-Wall-ink-server plugins need [code](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin) to perform two main purposes
+Wall-ink-server plugins need [code](https://github.com/roseundy/wall-ink-server/wiki/Coding-a-new-plugin) to perform two main purposes
 1. Interface with the device manager website
 1. Create images to be displayed on a wall-ink device
 
 
 A wall-ink device simply displays whatever image it receives from the wall-ink-server.  It does however need to be sized correctly, and be in the format that the wall-ink device firmware can understand.  
 
-A plugin will need to be written in PHP to interface with the device manager, and will need code to generate an image to send to a wall-ink device.  See the [xkcd plugin case study](https://github.com/caedm/wall-ink-server/wiki/xkcd-plugin-case-study) for an walk-through tutorial on creating a new plugin.  Most likely you will be able to use much of the existing code and simply tweak it for your own use.  Altering layouts for the general scheduler is documented in the [adding a new layout for schedulingGetImage](https://github.com/caedm/wall-ink-server/wiki/Adding-a-new-layout-for-schedulingGetImage) article. 
+A plugin will need to be written in PHP to interface with the device manager, and will need code to generate an image to send to a wall-ink device.  See the [xkcd plugin case study](https://github.com/roseundy/wall-ink-server/wiki/xkcd-plugin-case-study) for an walk-through tutorial on creating a new plugin.  Most likely you will be able to use much of the existing code and simply tweak it for your own use.  Altering layouts for the general scheduler is documented in the [adding a new layout for schedulingGetImage](https://github.com/roseundy/wall-ink-server/wiki/Adding-a-new-layout-for-schedulingGetImage) article. 

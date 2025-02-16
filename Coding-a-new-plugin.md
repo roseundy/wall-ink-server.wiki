@@ -10,9 +10,9 @@ interface iPlugin {
     public function getDeviceType($device);
 }
 ```
-You then need to add an instance of your plugin to the ```plugins``` array defined in the web/plugin_dependencies/iPlugin.php file. When you've implemented all this, place your plugin in the web/plugins/ directory. Any settings relevant to your plugin (such as whether it is active) can be added to the [web/config/settings.cfg](https://github.com/caedm/wall-ink-server/wiki/settings.cfg) file. Be sure to also add sane defaults to [web/config/settings.cfg.example](https://github.com/caedm/wall-ink-server/wiki/settings.cfg.example) so that other will be able to figure out how to use your plugin!
+You then need to add an instance of your plugin to the ```plugins``` array defined in the web/plugin_dependencies/iPlugin.php file. When you've implemented all this, place your plugin in the web/plugins/ directory. Any settings relevant to your plugin (such as whether it is active) can be added to the [web/config/settings.cfg](https://github.com/roseundy/wall-ink-server/wiki/settings.cfg) file. Be sure to also add sane defaults to [web/config/settings.cfg.example](https://github.com/roseundy/wall-ink-server/wiki/settings.cfg.example) so that other will be able to figure out how to use your plugin!
 
-For a **step-by-step example of creating a new plugin**, see the [xkcd plugin case study](https://github.com/caedm/wall-ink-server/wiki/xkcd-plugin-case-study) article.
+For a **step-by-step example of creating a new plugin**, see the [xkcd plugin case study](https://github.com/roseundy/wall-ink-server/wiki/xkcd-plugin-case-study) article.
 
 ## Required Plugin functions
 There are a few functions that are required for a plugin.  These functions will be used to fill menus in the device manager website and to provide a conduit for information to flow from your data content source to the wall-ink devices.  For instance, if you were implementing a weather station plugin, the device manager might allow you to choose a size screen, the orientation of the screen, and what city's weather to display. Your plugin would also have to include code to gather weather information from some source, and then draw a compatible image of the correct format to be delivered to a wall-ink device.

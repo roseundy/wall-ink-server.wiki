@@ -30,12 +30,12 @@ The "wink" or wall-ink file format is unique to this project.
 
 **Raw file:**       See discussion above on image file types
 
-**Image key:**      The passphrase used on both the server and the device to verify communications between server and client.  See [article on image security](https://github.com/caedm/wall-ink-server/wiki/Security-considerations#image-security) for more details.
+**Image key:**      The passphrase used on both the server and the device to verify communications between server and client.  See [article on image security](https://github.com/roseundy/wall-ink-server/wiki/Security-considerations#image-security) for more details.
 
 **mac_address:**    The MAC address of the device receiving the file. It is formatted as a C string with no colons or lowercase letters. For example: "2C3AE84BF392". Note that the null termination character at the end of the string is _not_ hashed.
 
 ### Wink file header
-The Wink header consists of five distinct chunks.  These five chunks are concatenated together into a 68-byte header. All values in the header are little endian.  This 68-byte header is concatenated with the raw image file to make a complete ".wink" formatted file.  The size of the raw image file will depend on the resolution of the image.  The wink header format changed with firmware v4.00a and the [matching server commit](https://github.com/caedm/wall-ink-server/commit/f995e454deea55d9d124a09c1ceaecef43caa24f) on Dec 3, 2018 to be more secure.
+The Wink header consists of five distinct chunks.  These five chunks are concatenated together into a 68-byte header. All values in the header are little endian.  This 68-byte header is concatenated with the raw image file to make a complete ".wink" formatted file.  The size of the raw image file will depend on the resolution of the image.  The wink header format changed with firmware v4.00a and the [matching server commit](https://github.com/roseundy/wall-ink-server/commit/f995e454deea55d9d124a09c1ceaecef43caa24f) on Dec 3, 2018 to be more secure.
 
 #### Header chunk 1: Time data message authentication code
 The purpose of chunk 1 is to ensure that there is no data corruption in the transfer of the time data contained in chunks 2 and 3.  If a single bit were to be flipped in chunk 3, the wall-ink device could be instructed to sleep for years instead of seconds or minutes.  The message authentication code contained in chunk 1 also verifies that the first 28 bytes of the wink file were created by a machine with an identical image key, and for a device with that MAC address.  Chunk 1 is 20 bytes and is created by using the following formula:
@@ -47,9 +47,9 @@ In the above statement, the function sha1() calculates the sha1 hash and a perio
 #### Header chunk 2:  Current Unix time
 Chunk 2 is just the current Unix time from the web server.  This chunk is 4 bytes in size.  This data is used by the wall-ink devices to make adjustments to it's internal time calculations. See the discussion on [clock skew] for more information.
 #### Header chunk 3:  Wake-up time
-Chunk 3, wake-up time, or [nextTime](https://github.com/caedm/wall-ink/wiki/Firmware#nexttime) is the time the wall-ink device is to wake up.  It is in Unix time format and is 4 bytes in size. The wall-ink device calculates how many microseconds it should deep sleep based on the current Unix time in Chunk 2, the wake-up time in Chunk 3, and the measured [clock skew](https://github.com/caedm/wall-ink/wiki/Sleeping-and-clock-skew).
+Chunk 3, wake-up time, or [nextTime](https://github.com/roseundy/wall-ink/wiki/Firmware#nexttime) is the time the wall-ink device is to wake up.  It is in Unix time format and is 4 bytes in size. The wall-ink device calculates how many microseconds it should deep sleep based on the current Unix time in Chunk 2, the wake-up time in Chunk 3, and the measured [clock skew](https://github.com/roseundy/wall-ink/wiki/Sleeping-and-clock-skew).
 #### Header chunk 4:  Image message authentication code
-Chunk 4, or the ["imageHash"](https://github.com/caedm/wall-ink/wiki/Firmware#imagehash) is used to verify the integrity of the raw image, and that it is from a server that shares the same image key. It is also used to allow the device to immediately sleep if the new image is identical to the last one it received.  Chunk 4 is 20 bytes in size and is calculated by using the following procedure:
+Chunk 4, or the ["imageHash"](https://github.com/roseundy/wall-ink/wiki/Firmware#imagehash) is used to verify the integrity of the raw image, and that it is from a server that shares the same image key. It is also used to allow the device to immediately sleep if the new image is identical to the last one it received.  Chunk 4 is 20 bytes in size and is calculated by using the following procedure:
 
 ```sha1( sha1(mac_address) . sha1(raw_image) . sha1(image_key) )```
 

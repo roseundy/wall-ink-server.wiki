@@ -1,4 +1,4 @@
-This article is meant as a "cheat sheet" example to quickly get a new [plugin](https://github.com/caedm/wall-ink-server/wiki/Plugin-architecture) up and running.  This example modifies the ["simple_text.php" plugin](https://github.com/caedm/wall-ink-server/wiki/Plugin-architecture#simple-text-plugin) to display the latest [xkcd comic](https://xkcd.com/) using the [xkcd API](https://xkcd.com/json.html).  The xkcd API was chosen for this example because it does not require an API key of any kind.  This exercise was completed in well under an hour by copying and pasting code, and writing a few lines of new code.
+This article is meant as a "cheat sheet" example to quickly get a new [plugin](https://github.com/roseundy/wall-ink-server/wiki/Plugin-architecture) up and running.  This example modifies the ["simple_text.php" plugin](https://github.com/roseundy/wall-ink-server/wiki/Plugin-architecture#simple-text-plugin) to display the latest [xkcd comic](https://xkcd.com/) using the [xkcd API](https://xkcd.com/json.html).  The xkcd API was chosen for this example because it does not require an API key of any kind.  This exercise was completed in well under an hour by copying and pasting code, and writing a few lines of new code.
 
 <img src="https://i.imgur.com/kZksfbl.png" width="300">
 
@@ -8,13 +8,13 @@ This article is meant as a "cheat sheet" example to quickly get a new [plugin](h
 
 1. At the top of the new xkcd.php file, rename the class from "simpleTextPlugin" to the name of the new plugin, which in this case is going to be "xkcdPlugin.php".  The new line should appear as ```class xkcdPlugin implements iPlugin() {```
 
-1.  Now the plugin needs a unique "plugin" index in the public function ["getIndex"](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#getindex).  The number 5 has not been used yet, so we are going to replace ```return 4``` with ```return 5```. Make sure there are no plugins with an index of 5 on your system before using "5".
+1.  Now the plugin needs a unique "plugin" index in the public function ["getIndex"](https://github.com/roseundy/wall-ink-server/wiki/Coding-a-new-plugin#getindex).  The number 5 has not been used yet, so we are going to replace ```return 4``` with ```return 5```. Make sure there are no plugins with an index of 5 on your system before using "5".
 
-1.  Our new plugin needs a relevant name returned by the [getName](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#getname) function.  Edit the getName function to ```return "xkcd"``` instead of ```return "Static Images"```.
+1.  Our new plugin needs a relevant name returned by the [getName](https://github.com/roseundy/wall-ink-server/wiki/Coding-a-new-plugin#getname) function.  Edit the getName function to ```return "xkcd"``` instead of ```return "Static Images"```.
 
-1. Change the [isActive](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#isactiveconfig) function to include a new config parameter that will live in the settings.cfg file.  In this case, we will rename ```simpleTextPluginActive``` to ```xkcdPluginActive```.  We will add the "xkcdPluginActive" parameter to [settings.cfg](https://github.com/caedm/wall-ink-server/wiki/Settings.cfg) file in a later step.
+1. Change the [isActive](https://github.com/roseundy/wall-ink-server/wiki/Coding-a-new-plugin#isactiveconfig) function to include a new config parameter that will live in the settings.cfg file.  In this case, we will rename ```simpleTextPluginActive``` to ```xkcdPluginActive```.  We will add the "xkcdPluginActive" parameter to [settings.cfg](https://github.com/roseundy/wall-ink-server/wiki/Settings.cfg) file in a later step.
 
-1. At the bottom of the script, there are a few lines of code that check to make sure that the new plugin is active, and adds your new plugin to the [array of plugins as defined in iPlugin.php](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#plugin-requirements).  These lines need to be altered to include the new plugin name.  Change ```simpleTextPluginActive``` to ```xkcdPluginActive```, ```$simpleText``` to ```$xkcd```, and ```simpleTextPlugin``` to ```xkcdPlugin```.
+1. At the bottom of the script, there are a few lines of code that check to make sure that the new plugin is active, and adds your new plugin to the [array of plugins as defined in iPlugin.php](https://github.com/roseundy/wall-ink-server/wiki/Coding-a-new-plugin#plugin-requirements).  These lines need to be altered to include the new plugin name.  Change ```simpleTextPluginActive``` to ```xkcdPluginActive```, ```$simpleText``` to ```$xkcd```, and ```simpleTextPlugin``` to ```xkcdPlugin```.
 
 It should now read:
 ```
@@ -26,7 +26,7 @@ if ($config->xkcdPluginActive == "true") {
 
 ## Making a new getResources function
 
-The [getResources](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#getresourcesconfig) function needs to return a list of the resource options that this plugin will have.  This function is used by the device manager to populate the resources drop down list.  This plugin will have two statically created resource options, "Today's Comic" and a "Random Comic".  Other plugins are more complex, and return a list of resources queried from an API, such as the [google calendar plugin](https://github.com/caedm/wall-ink-server/wiki/Plugin-architecture#google-calendar-plugin) that gets a list of all of the calendars that a user has available.  In this case, we are just assigning two predetermined options.  To do this, we remove all code from the existing getResources plugin and add the following lines below.  This function returns a simple array that has two options; Option 1, which is Today's Comic, and Option 2, which is a random comic.  
+The [getResources](https://github.com/roseundy/wall-ink-server/wiki/Coding-a-new-plugin#getresourcesconfig) function needs to return a list of the resource options that this plugin will have.  This function is used by the device manager to populate the resources drop down list.  This plugin will have two statically created resource options, "Today's Comic" and a "Random Comic".  Other plugins are more complex, and return a list of resources queried from an API, such as the [google calendar plugin](https://github.com/roseundy/wall-ink-server/wiki/Plugin-architecture#google-calendar-plugin) that gets a list of all of the calendars that a user has available.  In this case, we are just assigning two predetermined options.  To do this, we remove all code from the existing getResources plugin and add the following lines below.  This function returns a simple array that has two options; Option 1, which is Today's Comic, and Option 2, which is a random comic.  
 ```
 //include list of resources.  
 //This plugin will only have two staticly defined resources
@@ -35,7 +35,7 @@ return $xkcdOptions;
 
 ```
 ## Making a new getImage function in xkcd.php plugin
-Now it is time to alter the [getImage](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#getimageconfig-device) function.  This is typically the "hard part".  In this example we want to use the xkcd API to get the URL of an xkcd comic, download the comic, and send it to a wall-ink device.  To get today's comic, is pretty simple, we use the following two lines of code to get the URL of today's xkcd comic:
+Now it is time to alter the [getImage](https://github.com/roseundy/wall-ink-server/wiki/Coding-a-new-plugin#getimageconfig-device) function.  This is typically the "hard part".  In this example we want to use the xkcd API to get the URL of an xkcd comic, download the comic, and send it to a wall-ink device.  To get today's comic, is pretty simple, we use the following two lines of code to get the URL of today's xkcd comic:
 
 ```
 //get today's comic json object
@@ -89,7 +89,7 @@ We use an if statement to run the random comic code if the resource_id is "2" (a
         }
 ```
 ## Altering getDeviceType in xkcd.php plugin
-The [getDeviceType](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#getdevicetypedevice) function is what controls how often the wall-ink device refreshes.  It can also control how plugins display information to the device.  For instance, a device layout could be included that displays the title of the comic, or the date of the comic on the screen.  The plugins created to date all use radio boxes to choose layout types.  This is not a requirement.  The code here simply needs to allow choosing a layout.  It is a good idea to include some code to specify a default, or the device manager will appear not to work.  The device manager page will not show a preview until a valid option with all parameters is chosen.
+The [getDeviceType](https://github.com/roseundy/wall-ink-server/wiki/Coding-a-new-plugin#getdevicetypedevice) function is what controls how often the wall-ink device refreshes.  It can also control how plugins display information to the device.  For instance, a device layout could be included that displays the title of the comic, or the date of the comic on the screen.  The plugins created to date all use radio boxes to choose layout types.  This is not a requirement.  The code here simply needs to allow choosing a layout.  It is a good idea to include some code to specify a default, or the device manager will appear not to work.  The device manager page will not show a preview until a valid option with all parameters is chosen.
 
 Each device type option in the getDeviceType function in the simpleText plugin has radio box code that looks like this:
 
@@ -107,7 +107,7 @@ $getDeviceType .= "</li>";
 In this example, we are adding a couple of new layouts to what the simpleText plugin had.  We are going to add a 3 hour option, and a 1 day option.  We simply take the text above, and replace all instances of "60" with "180" to make the 3-hour option, and replace "60" with "1440" for the 1-day option.  We also have to replace the text "1 hour" with "3 hour" and "1 day" as needed.
 
 ## Edit settings.cfg to include xkcdPluginActive
-Edit the [settings.cfg file](https://github.com/caedm/wall-ink-server/wiki/Settings.cfg). to include the necessary text to declare the plugin "active" or not.
+Edit the [settings.cfg file](https://github.com/roseundy/wall-ink-server/wiki/Settings.cfg). to include the necessary text to declare the plugin "active" or not.
 Append the text below at the bottom of the settings.cfg.  The comments starting with # are not necessary, but make the config file much easier to peruse when changing settings.
 
 ```
